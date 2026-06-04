@@ -4,6 +4,7 @@ import cors from 'cors';
 import eventRoutes from '../src/routes/eventRoute.js';
 import categoryRoutes from '../src/routes/categoryRoute.js';
 import pembicaraRoutes from '../src/routes/pembicaraRoute.js';
+import authRoute from '../src/routes/authRoute.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,6 +19,7 @@ app.get('/', (req, res) => {
 app.use('/events', eventRoutes);
 app.use('/category', categoryRoutes);
 app.use('/pembicara', pembicaraRoutes);
+app.use('/auth', authRoute);
 
 export default app;
 

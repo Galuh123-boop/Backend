@@ -1,0 +1,53 @@
+﻿import { Request, Response } from "express";
+import { prisma } from "../lib/db.js";
+import bcrypt from "bcryptjs";
+
+export const login = (req: Request, res: Response) => {
+    //menangkap data yang dikirimkan client
+    const { email, password } = req.body;   
+
+}
+
+export const register = async (req: Request, res: Response) => {
+    //menangkap data yang dikirimkan client
+    const { name, email, password } = req.body;
+
+    //lakukan validasi data
+    if (!name || !email || !password) {
+        return res.status(400).json({ message: "Nama, email, dan password harus diisi" });
+    }
+
+    //cek existing user
+    //jika user sudah ada, kembalikan response error
+    //jika user belum ada, buat user baru dan simpan ke database
+
+    const existingUser = await prisma.user.findUnique({
+        where: {
+            email: email,
+        }
+    })
+
+    //jika user sudah ada, kembalikan response error
+    if (existingUser) {
+        return res.status(400).json({ message: "Email sudah terdaftar" });
+    }
+
+    //jika user belum ada, buat user baru dan simpan ke database
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const newUser = await prisma.user.create({
+        data: {
+            name: name,
+            email: email,
+            password: hashedPassword,
+        }
+    });
+
+    //kembalikan response sukses
+    res.status(201)
+        .json({ message: "User berhasil didaftarkan", 
+            user: newUser.name,
+            email: newUser.email,
+        });
+}
+

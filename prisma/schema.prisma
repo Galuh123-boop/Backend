@@ -9,7 +9,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -44,4 +44,23 @@ model Pembicara{
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("pembicaras")
+}
+
+model User {
+  Id Int @id @default(autoincrement())
+  name String
+  password String
+  email String @unique
+  image String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Role{
+  Id Int @id @default(autoincrement())
+  name String @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("roles")
 }
